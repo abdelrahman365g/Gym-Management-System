@@ -1,3 +1,8 @@
+using GymManagementSystem.Context;
+using GymManagementSystem.Repositories.Classes;
+using GymManagementSystem.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 namespace GymManagementSystem;
 
 public class Program
@@ -8,6 +13,10 @@ public class Program
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
+        builder.Services.AddDbContext<GymDbContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+        builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+        builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 
         var app = builder.Build();
 
