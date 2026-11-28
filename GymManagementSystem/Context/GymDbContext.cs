@@ -16,22 +16,26 @@ public class GymDbContext : DbContext
 
     #endregion
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    public GymDbContext(DbContextOptions options) : base(options)
     {
-        IConfiguration config = new ConfigurationBuilder()
-            .AddUserSecrets<GymDbContext>()
-            .Build();
-
-        string? connectionString = config["DefaultConnection"];
-
-        if (string.IsNullOrWhiteSpace(connectionString))
-        {
-            throw new InvalidOperationException(
-                "Connection string not found. Run: dotnet user-secrets set \"DefaultConnection\" \"<your connection string>\"");
-        }
-
-        optionsBuilder.UseSqlServer(connectionString);
     }
+
+    // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    // {
+    //     IConfiguration config = new ConfigurationBuilder()
+    //         .AddUserSecrets<GymDbContext>()
+    //         .Build();
+    //
+    //     string? connectionString = config["DefaultConnection"];
+    //
+    //     if (string.IsNullOrWhiteSpace(connectionString))
+    //     {
+    //         throw new InvalidOperationException(
+    //             "Connection string not found. Run: dotnet user-secrets set \"DefaultConnection\" \"<your connection string>\"");
+    //     }
+    //
+    //     optionsBuilder.UseSqlServer(connectionString);
+    // }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
