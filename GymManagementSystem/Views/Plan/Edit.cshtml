@@ -1,4 +1,4 @@
-@model EditPlanViewModel
+@model UpdatePlanViewModel
 
 @{
     ViewBag.Title = "Edit Plan";
@@ -8,11 +8,16 @@
     <div class="toasts" role="status" aria-live="polite">
         @if (TempData["SuccessMessage"] is not null)
         {
-            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span>
+                <button type="button" aria-label="Close">&times;</button>
+            </div>
         }
         @if (TempData["ErrorMessage"] is not null)
         {
-            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+            <div class="toast-r error"><i
+                    class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span>
+                <button type="button" aria-label="Close">&times;</button>
+            </div>
         }
     </div>
 }
@@ -37,7 +42,7 @@
             <div class="field">
                 <label asp-for="Price"></label>
                 <div class="input-group-r">
-                    <input asp-for="Price" type="number" step="1" class="input-r"/>
+                    <input asp-for="Price" type="number" step="0.01" class="input-r"/>
                     <span class="addon">EGP</span>
                 </div>
                 <span asp-validation-for="Price"></span>
@@ -64,3 +69,8 @@
     </div>
     <div asp-validation-summary="ModelOnly"></div>
 </form>
+
+@section JSValidation{
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}

@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace GymManagementSystem.Models;
+namespace GymManagementSystem.ViewModels.Plans;
 
-public class EditPlanViewModel
+public class UpdatePlanViewModel
 {
     public int Id { get; set; }
     public string Name { get; set; } = null!;
