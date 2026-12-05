@@ -6,18 +6,25 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.Repositories.Classes;
 
-public class MembershipRepository : IMembershipRepository
+public class MembershipRepository : GenericRepository<Membership>, IMembershipRepository
 {
     private readonly GymDbContext _context;
 
-    public MembershipRepository(GymDbContext context)
+    public MembershipRepository(GymDbContext context) : base(context)
     {
         _context = context;
     }
 
-    public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate,
-        CancellationToken cancellationToken = default)
+
+    public async Task<List<Membership>> GetAllMembershipsWithMemberAndPlans(
+        Expression<Func<Membership, bool>>? predicate = null, CancellationToken token = default)
     {
-        return await _context.Memberships.AnyAsync(predicate, cancellationToken);
+        IQueryable<Membership> query = _context.Memberships.AsNoTracking()
+            .Include(m => m.Plan)
+            .Include(m => m.Member);
+
+        if (predicate is not null) query = query.Where(predicate);
+
+        return await query.OrderBy(m => m.StartDate).ToListAsync(token);
     }
 }

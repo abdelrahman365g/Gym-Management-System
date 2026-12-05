@@ -3,7 +3,8 @@ using GymManagementSystem.Entities;
 
 namespace GymManagementSystem.Repositories.Interfaces;
 
-public interface IMembershipRepository
+public interface IMembershipRepository : IGenericRepository<Membership>
 {
-    Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken cancellationToken = default);
+    Task<List<Membership>> GetAllMembershipsWithMemberAndPlans(Expression<Func<Membership, bool>>? predicate = null,
+        CancellationToken token = default);
 }
