@@ -17,7 +17,7 @@ public class PlanService : IPlanService
 
     public async Task<IEnumerable<PlanViewModel>> GetAllPlans(CancellationToken token = default)
     {
-        var plans = await _planRepository.GetPlans(token);
+        var plans = await _planRepository.GetAllAsync(token);
         var planViewModels = plans.Select(p => new PlanViewModel
         {
             Id = p.Id,
@@ -32,7 +32,7 @@ public class PlanService : IPlanService
 
     public async Task<UpdatePlanViewModel?> GetPlanModelAsync(int id, CancellationToken token = default)
     {
-        var plan = await _planRepository.GetPlanById(id, token);
+        var plan = await _planRepository.GetByIdAsync(id, token: token);
         if (plan is null || !plan.IsActive) return null;
 
         if (await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, token)) return null;
@@ -49,11 +49,11 @@ public class PlanService : IPlanService
 
     public async Task<bool> UpdatePlanAsync(int id, UpdatePlanViewModel model, CancellationToken token = default)
     {
-        var plan = await _planRepository.GetPlanById(id, token);
+        var plan = await _planRepository.GetByIdAsync(id, token: token);
         if (plan is null || !plan.IsActive) return false;
 
         if (await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, token)) return false;
-        
+
         plan.Price = model.Price;
         plan.DurationDays = model.DurationDays;
         plan.Description = model.Description ?? plan.Description;
@@ -65,12 +65,14 @@ public class PlanService : IPlanService
 
     public async Task<bool> ToggleActivationStatusAsync(int id, CancellationToken token = default)
     {
-        var plan = await _planRepository.GetPlanById(id, token);
-        if (plan is null || (await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, token))) return false;
+        var plan = await _planRepository.GetByIdAsync(id, token: token);
+        if (plan is null ||
+            (await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, token)))
+            return false;
 
         plan.IsActive = !plan.IsActive;
         plan.UpdatedAt = DateTime.Now;
-        
+
         return await _planRepository.UpdateAsync(token) > 0;
     }
 }
