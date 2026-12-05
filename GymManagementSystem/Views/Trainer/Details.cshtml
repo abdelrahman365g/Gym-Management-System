@@ -1,10 +1,11 @@
-@model TrainerDetailsViewModel
+@model TrainerViewModel
 @{
-    ViewData["Title"] = $"{Model.Name} Details";
+    ViewData["Title"] = Model.Name;
 }
+
 <div class="card-r" style="margin-bottom:18px">
     <div class="profile-head">
-        <img class="avatar avatar-lg" src="~/assets/images/default-avatar.png" alt="" />
+        <span class="avatar avatar-lg" style="background:var(--route-navy);color:#fff;box-shadow:none">@string.Concat(Model.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])))</span>
         <div>
             <h2>@Model.Name</h2>
             <span class="badge-r badge-navy no-dot">@Model.Speciality</span>
@@ -29,9 +30,9 @@
     </div>
 
     <div class="panel-dark">
-        <h3>Work info</h3>
+        <h3>Employment</h3>
         <div class="big">@Model.Speciality</div>
-        <div class="row-kv"><span>Hire date</span><span>@Model.HireDate</span></div>
-        <div class="row-kv"><span>Sessions</span><a href="#">View Schedule</a></div>
+        <div class="row-kv"><span>Hired</span><span>@Model.HireDate.ToString("d MMM yyyy")</span></div>
+        <div class="row-kv"><span>Sessions</span><span><a style="color:#fff" asp-controller="Session" asp-action="Index">View schedule</a></span></div>
     </div>
 </div>
