@@ -77,7 +77,7 @@ public class MembershipService : IMembershipService
         var now = DateTime.Now;
         var membership =
             await _membershipRepository.FirstOrDefaultAsync(
-                m => m.MemberId == id && m.StartDate <= now && m.EndDate >= now, true, token);
+                m => m.MemberId == id && m.EndDate > now, true, token);
         if (membership == null)
             return false;
 
