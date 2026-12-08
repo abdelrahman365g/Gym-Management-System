@@ -7,10 +7,12 @@ namespace GymManagementSystem.Controllers;
 public class MemberController : Controller
 {
     private readonly IMemberService _memberService;
+    private readonly IAttachmentService _attachmentService;
 
-    public MemberController(IMemberService memberService)
+    public MemberController(IMemberService memberService, IAttachmentService attachmentService)
     {
         _memberService = memberService;
+        _attachmentService = attachmentService;
     }
 
     [HttpGet]
@@ -32,7 +34,7 @@ public class MemberController : Controller
 
         return View(member);
     }
-    
+
     [HttpGet]
     public IActionResult Create()
     {
@@ -110,5 +112,19 @@ public class MemberController : Controller
         else
             TempData["SuccessMessage"] = "Member deleted successfully.";
         return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Picture(int id, CancellationToken token)
+    {
+        var photo = await _memberService.GetMemberPhotoAsync(id, token);
+        if (string.IsNullOrEmpty(photo))
+            return NotFound();
+
+        var file = _attachmentService.GetFile(photo, "MembersPictures");
+        if (file is null)
+            return NotFound();
+
+        return File(file.Value.stream, file.Value.contentType);
     }
 }

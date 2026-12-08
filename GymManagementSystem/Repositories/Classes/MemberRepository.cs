@@ -21,4 +21,9 @@ public class MemberRepository : GenericRepository<Member>, IMemberRepository
             .Include(m => m.Memberships.Where(ms => ms.EndDate >= dateTime).OrderBy(ms => ms.StartDate).Take(1))
             .ThenInclude(ms => ms.Plan).FirstOrDefaultAsync(m => m.Id == id, token);
     }
+
+    public Task<string?> GetPhotoAsync(int memberId, CancellationToken token = default)
+    {
+        return _dbSet.AsNoTracking().Where(m => m.Id == memberId).Select(m => m.Photo).FirstOrDefaultAsync(token);
+    }
 }
