@@ -56,9 +56,9 @@ public class MembershipController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Cancel(int memberId, CancellationToken token)
+    public IActionResult Cancel(int id, CancellationToken token)
     {
-        var result = _membershipService.CancelMembershipAsync(memberId, token).Result;
+        var result = _membershipService.CancelMembershipAsync(id, token).Result;
         if (result)
             TempData["SuccessMessage"] = "Membership canceled successfully.";
         else

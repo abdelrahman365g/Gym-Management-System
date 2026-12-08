@@ -2,6 +2,7 @@ namespace GymManagementSystem.ViewModels.Memberships;
 
 public class MembershipViewModel
 {
+    public int Id { get; set; }
     public int MemberId { get; set; }
     public string MemberName { get; set; } = null!;
     public string PlanName { get; set; } = null!;
