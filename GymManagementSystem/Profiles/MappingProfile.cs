@@ -2,6 +2,7 @@ using AutoMapper;
 using GymManagementSystem.Entities;
 using GymManagementSystem.ViewModels.Members;
 using GymManagementSystem.ViewModels.Memberships;
+using GymManagementSystem.ViewModels.Sessions;
 using GymManagementSystem.ViewModels.Trainers;
 
 namespace GymManagementSystem.Profiles;
@@ -13,6 +14,7 @@ public class MappingProfile : Profile
         MapMember();
         MapTrainer();
         MapMembership();
+        MapSession();
     }
 
     private void MapMember()
@@ -108,5 +110,16 @@ public class MappingProfile : Profile
 
         CreateMap<Member, MemberSelectListViewModel>();
         CreateMap<Plan, PlanSelectListViewModel>();
+    }
+
+    private void MapSession()
+    {
+        CreateMap<Session, SessionViewModel>()
+            .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer.Name));
+
+        CreateMap<CreateSessionViewModel, Session>();
+        CreateMap<UpdateSessionViewModel, Session>();
+        CreateMap<Session, UpdateSessionViewModel>();
+        CreateMap<Trainer, TrainerSelectListViewModel>();
     }
 }
