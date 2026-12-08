@@ -8,7 +8,7 @@ public class SessionViewModel
     public int Capacity { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
-    public string Status => EndDate < DateTime.Now ? "Finished" : StartDate > DateTime.Now ? "Upcoming" : "Started";
+    public string Status => EndDate < DateTime.Now ? "Completed" : StartDate > DateTime.Now ? "Upcoming" : "Ongoing";
     public TimeSpan Duration => EndDate - StartDate;
     public string TimeRangeDisplay => $"{StartDate:hh:mm tt} - {EndDate:hh:mm tt}";
 }
