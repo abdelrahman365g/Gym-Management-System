@@ -1,5 +1,3 @@
-using GymManagementSystem.Entities;
-
 namespace GymManagementSystem.ViewModels.Memberships;
 
 public class MembershipViewModel

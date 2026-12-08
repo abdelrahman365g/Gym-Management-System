@@ -27,4 +27,10 @@ public class MembershipRepository : GenericRepository<Membership>, IMembershipRe
 
         return await query.OrderBy(m => m.StartDate).ToListAsync(token);
     }
+
+    public async Task<DateTime?> GetLastMembershipEndDateForMemberAsync(int memberId, CancellationToken token = default)
+    {
+        return await _context.Memberships.Where(m => m.MemberId == memberId && m.EndDate > DateTime.Today)
+            .MaxAsync(m => (DateTime?)m.EndDate, token);
+    }
 }
