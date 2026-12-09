@@ -11,22 +11,46 @@
     </div>
 </div>
 
-<form asp-action="Edit" method="post" class="card-r form-card">
-    <input type="hidden" asp-for="Name" />
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="card-r form-card">
+    <input type="hidden" asp-for="Name"/>
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>
 
+    <div class="form-section">
+        <h2 class="form-section-title">Profile photo</h2>
+        <p class="form-section-hint">JPG or PNG, up to 5 MB.</p>
+        <label class="photo-drop">
+            <span class="avatar" id="photo-preview">
+                @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+                {
+                    <img class="avatar" src="@Url.Action("Picture", new { id = Model.Id})" loading="lazy"
+                         onerror="this.onerror= null ;this.src = '@Url.Content("~/assets/images/default-avatar.png")'"
+                         alt=""/>
+                }
+                else
+                {
+                    <i class="bi bi-camera"></i>
+                }
+            </span>
+            <span>
+                <strong>Choose a photo</strong>
+                <small>Click to browse your files</small>
+            </span>
+            <input asp-for="PhotoFile" type="file" accept=".jpg,.jpeg,.png" data-photo-input="#photo-preview"/>
+        </label>
+        <span asp-validation-for="PhotoFile" class="field-error"></span>
+    </div>
     <div class="form-section">
         <h2 class="form-section-title">Contact</h2>
         <p class="form-section-hint">Email and phone must be unique.</p>
         <div class="form-grid">
             <div class="field">
                 <label asp-for="Email"></label>
-                <input asp-for="Email" class="input-r" />
+                <input asp-for="Email" class="input-r"/>
                 <span asp-validation-for="Email" class="field-error"></span>
             </div>
             <div class="field">
                 <label asp-for="Phone"></label>
-                <input asp-for="Phone" class="input-r" />
+                <input asp-for="Phone" class="input-r"/>
                 <span asp-validation-for="Phone" class="field-error"></span>
             </div>
         </div>
@@ -38,17 +62,17 @@
         <div class="form-grid three">
             <div class="field">
                 <label asp-for="BuildingNumber"></label>
-                <input asp-for="BuildingNumber" class="input-r" min="1" max="9000" />
+                <input asp-for="BuildingNumber" class="input-r" min="1" max="9000"/>
                 <span asp-validation-for="BuildingNumber" class="field-error"></span>
             </div>
             <div class="field">
                 <label asp-for="Street"></label>
-                <input asp-for="Street" class="input-r" />
+                <input asp-for="Street" class="input-r"/>
                 <span asp-validation-for="Street" class="field-error"></span>
             </div>
             <div class="field">
                 <label asp-for="City"></label>
-                <input asp-for="City" class="input-r" />
+                <input asp-for="City" class="input-r"/>
                 <span asp-validation-for="City" class="field-error"></span>
             </div>
         </div>
@@ -61,5 +85,5 @@
 </form>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationScriptsPartial"/>
 }
