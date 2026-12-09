@@ -17,9 +17,12 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
         _dbSet = context.Set<TEntity>();
     }
 
-    public async Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken token = default)
+    public async Task<IEnumerable<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>>? predicate = null,
+        CancellationToken token = default)
     {
-        return await _dbSet.AsNoTracking().ToListAsync(token);
+        IQueryable<TEntity> query = _dbSet.AsNoTracking();
+        if (predicate is not null) query = query.Where(predicate);
+        return await query.ToListAsync(token);
     }
 
     public async Task<TEntity?> FirstOrDefaultAsync(Expression<Func<TEntity, bool>> predicate, bool tracking = false,
@@ -55,6 +58,12 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
     {
         return await _dbSet.FindAsync([id], token);
     }
+
+    public Task<int> GetCountAsync(Expression<Func<TEntity, bool>>? predicate = null, CancellationToken token = default)
+        => predicate is null
+            ? _dbSet.AsNoTracking().CountAsync(token)
+            : _dbSet.AsNoTracking().CountAsync(predicate, token);
+
 
     private async Task<int> SaveChangesAsync(CancellationToken token = default)
     {
