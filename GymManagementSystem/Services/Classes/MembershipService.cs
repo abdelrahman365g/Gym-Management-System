@@ -38,7 +38,7 @@ public class MembershipService : IMembershipService
     public async Task<IEnumerable<MemberSelectListViewModel>> GetMembersForDropdownAsync(
         CancellationToken token = default)
     {
-        var members = await _memberRepository.GetAllAsync(token);
+        var members = await _memberRepository.GetAllAsync(token: token);
         return _mapper.Map<IEnumerable<MemberSelectListViewModel>>(members);
     }
 
