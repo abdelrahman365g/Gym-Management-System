@@ -44,7 +44,8 @@ public class MappingProfile : Profile
         CreateMap<Member, UpdateMemberViewModel>()
             .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
             .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
-            .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City));
+            .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
+            .ForMember(dest => dest.PhotoUrl, opt => opt.MapFrom(src => src.Photo));
 
         CreateMap<UpdateMemberViewModel, Member>().ForMember(dest => dest.Name, opt => opt.Ignore())
             .AfterMap((src, dest) =>
