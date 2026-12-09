@@ -30,6 +30,7 @@ public class Program
         builder.Services.AddScoped<IAttachmentService, AttachmentService>();
         builder.Services.AddScoped<ISessionRepository, SessionRepository>();
         builder.Services.AddScoped<ISessionService, SessionService>();
+        builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
         builder.Services.AddAutoMapper(opt => opt.AddProfile(new MappingProfile()));
 
         var app = builder.Build();
