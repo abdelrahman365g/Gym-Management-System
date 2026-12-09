@@ -71,8 +71,8 @@ public class MemberService : IMemberService
     {
         var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, tracking: true, token: token);
         if (member is null) return false;
-        if (await _memberRepository.AnyAsync(m => m.Email == member.Email && m.Id != member.Id, token)) return false;
-        if (await _memberRepository.AnyAsync(m => m.Phone == member.Phone && m.Id != member.Id, token)) return false;
+        if (await _memberRepository.AnyAsync(m => m.Email == model.Email && m.Id != model.Id, token)) return false;
+        if (await _memberRepository.AnyAsync(m => m.Phone == model.Phone && m.Id != model.Id, token)) return false;
 
         string? photo = "";
         if (model.PhotoFile is not null)
@@ -81,10 +81,18 @@ public class MemberService : IMemberService
             photo = await _attachmentService.UploadAsync(photoStream, model.PhotoFile.FileName, PhotosFolder, token);
         }
 
+        string? oldPhoto = member.Photo;
         _mapper.Map(model, member);
         if (!string.IsNullOrEmpty(photo))
             member.Photo = photo;
-        return await _memberRepository.UpdateAsync(token) > 0;
+        bool saved = await _memberRepository.UpdateAsync(token) > 0;
+
+        if (saved && !string.IsNullOrEmpty(photo) && !string.IsNullOrEmpty(oldPhoto))
+            _attachmentService.Delete(oldPhoto, PhotosFolder);
+        else if (!saved && !string.IsNullOrEmpty(photo))
+            _attachmentService.Delete(photo, PhotosFolder);
+
+        return saved;
     }
 
     public async Task<bool> DeleteMemberAsync(int id, CancellationToken token = default)
@@ -110,5 +118,20 @@ public class MemberService : IMemberService
     public Task<string?> GetMemberPhotoAsync(int memberId, CancellationToken token = default)
     {
         return _memberRepository.GetPhotoAsync(memberId, token);
+    }
+
+    public async Task<bool> DeleteMemberPhotoAsync(int memberId, CancellationToken token = default)
+    {
+        Member? member =
+            await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, tracking: true, token: token);
+        if (member is null || string.IsNullOrEmpty(member.Photo)) return false;
+
+        string oldPhoto = member.Photo;
+        member.Photo = null;
+        member.UpdatedAt = DateTime.Now;
+        bool saved = await _memberRepository.UpdateAsync(token) > 0;
+        if (saved) _attachmentService.Delete(oldPhoto, PhotosFolder);
+
+        return saved;
     }
 }

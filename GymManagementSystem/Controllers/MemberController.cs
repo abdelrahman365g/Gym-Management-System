@@ -76,10 +76,15 @@ public class MemberController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit([FromRoute] int id, UpdateMemberViewModel model, CancellationToken token)
     {
-        if (!ModelState.IsValid) return View(model);
+        if (!ModelState.IsValid)
+        {
+            model.PhotoUrl = await _memberService.GetMemberPhotoAsync(id, token);
+            return View(model);
+        }
         var result = await _memberService.UpdateMemberAsync(id, model, token);
         if (!result)
         {
+            model.PhotoUrl = await _memberService.GetMemberPhotoAsync(id, token);
             ModelState.AddModelError(string.Empty, "Failed to update member.");
             return View(model);
         }
@@ -126,5 +131,18 @@ public class MemberController : Controller
             return NotFound();
 
         return File(file.Value.stream, file.Value.contentType);
+    }
+    
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeletePicture([FromRoute] int id, CancellationToken token)
+    {
+        bool result = await _memberService.DeleteMemberPhotoAsync(id, token);
+        if (result)
+            TempData["SuccessMessage"] = "Profile photo removed.";
+        else
+            TempData["ErrorMessage"] = "Failed to remove profile photo.";
+
+        return RedirectToAction(nameof(Edit), new { id });
     }
 }

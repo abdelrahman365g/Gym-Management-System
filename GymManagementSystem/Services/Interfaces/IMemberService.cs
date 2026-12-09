@@ -11,4 +11,5 @@ public interface IMemberService
     Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken token = default);
     Task<bool> DeleteMemberAsync(int id, CancellationToken token = default);
     Task<string?> GetMemberPhotoAsync(int memberId, CancellationToken token = default);
+    Task<bool> DeleteMemberPhotoAsync(int memberId, CancellationToken token = default);
 }
