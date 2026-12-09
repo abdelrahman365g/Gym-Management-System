@@ -8,7 +8,7 @@ public class CreateMemberViewModel
 {
     [Required(ErrorMessage = "Profile photo is required")]
     [DisplayName("Profile photo")]
-    public IFormFile PhotoFile { get; set; } = default!;
+    public IFormFile PhotoFile { get; set; } = null!;
     
     [Required(ErrorMessage = "Name is required")]
     [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters")]
