@@ -14,7 +14,8 @@ public class MemberService : IMemberService
     private readonly IAttachmentService _attachmentService;
     private const string PhotosFolder = "MembersPictures";
 
-    public MemberService(IMemberRepository memberRepository, IMapper mapper, IMembershipRepository membershipRepository, IAttachmentService  attachmentService)
+    public MemberService(IMemberRepository memberRepository, IMapper mapper, IMembershipRepository membershipRepository,
+        IAttachmentService attachmentService)
     {
         _memberRepository = memberRepository;
         _mapper = mapper;
@@ -24,7 +25,7 @@ public class MemberService : IMemberService
 
     public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken token = default)
     {
-        var members = await _memberRepository.GetAllAsync(token);
+        var members = await _memberRepository.GetAllAsync(token: token);
         var viewModels = _mapper.Map<IEnumerable<MemberViewModel>>(members);
         return viewModels;
     }
@@ -53,7 +54,7 @@ public class MemberService : IMemberService
         await using var photoStream = member.PhotoFile.OpenReadStream();
         var photo = await _attachmentService.UploadAsync(photoStream, member.PhotoFile.FileName, PhotosFolder, token);
         if (string.IsNullOrEmpty(photo)) return false;
-        
+
         var entity = _mapper.Map<Member>(member);
         entity.Photo = photo;
         var result = await _memberRepository.AddAsync(entity, token);
@@ -72,7 +73,17 @@ public class MemberService : IMemberService
         if (member is null) return false;
         if (await _memberRepository.AnyAsync(m => m.Email == member.Email && m.Id != member.Id, token)) return false;
         if (await _memberRepository.AnyAsync(m => m.Phone == member.Phone && m.Id != member.Id, token)) return false;
+
+        string? photo = "";
+        if (model.PhotoFile is not null)
+        {
+            await using var photoStream = model.PhotoFile.OpenReadStream();
+            photo = await _attachmentService.UploadAsync(photoStream, model.PhotoFile.FileName, PhotosFolder, token);
+        }
+
         _mapper.Map(model, member);
+        if (!string.IsNullOrEmpty(photo))
+            member.Photo = photo;
         return await _memberRepository.UpdateAsync(token) > 0;
     }
 
@@ -82,8 +93,9 @@ public class MemberService : IMemberService
         if (member is null) return false;
 
         var dateTimeNow = DateTime.Now;
-        var hasActiveMembership = await _membershipRepository.AnyAsync(m => m.MemberId == id && m.EndDate > dateTimeNow , token);
-        if (hasActiveMembership) return false; 
+        var hasActiveMembership =
+            await _membershipRepository.AnyAsync(m => m.MemberId == id && m.EndDate > dateTimeNow, token);
+        if (hasActiveMembership) return false;
 
         var result = await _memberRepository.DeleteAsync(member, token) > 0;
 
@@ -91,6 +103,7 @@ public class MemberService : IMemberService
         {
             _attachmentService.Delete(member.Photo, PhotosFolder);
         }
+
         return result;
     }
 

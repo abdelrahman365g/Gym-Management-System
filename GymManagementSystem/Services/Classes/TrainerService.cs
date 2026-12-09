@@ -22,7 +22,7 @@ public class TrainerService : ITrainerService
 
     public async Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken token = default)
     {
-        var trainers = await _trainerRepository.GetAllAsync(token);
+        var trainers = await _trainerRepository.GetAllAsync(token: token);
         return _mapper.Map<IEnumerable<TrainerViewModel>>(trainers);
     }
 

@@ -17,7 +17,7 @@ public class PlanService : IPlanService
 
     public async Task<IEnumerable<PlanViewModel>> GetAllPlans(CancellationToken token = default)
     {
-        var plans = await _planRepository.GetAllAsync(token);
+        var plans = await _planRepository.GetAllAsync(token: token);
         var planViewModels = plans.Select(p => new PlanViewModel
         {
             Id = p.Id,

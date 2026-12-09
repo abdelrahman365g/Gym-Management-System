@@ -35,7 +35,7 @@ public class SessionService : ISessionService
     public async Task<IEnumerable<TrainerSelectListViewModel>> GetTrainersForDropdownAsync(
         CancellationToken token = default)
     {
-        var trainers = await _trainerRepository.GetAllAsync(token);
+        var trainers = await _trainerRepository.GetAllAsync(token: token);
         return _mapper.Map<IEnumerable<TrainerSelectListViewModel>>(trainers);
     }
 
