@@ -20,7 +20,7 @@ public static class IdentityDataSeeding
             {
                 FirstName = "Gym",
                 LastName = "Admin",
-                UserName = "GymAdmin",
+                UserName = "gymadmin",
                 Email = "admin@gym.com",
                 EmailConfirmed = true,
                 PhoneNumber = "01000000000"
@@ -29,8 +29,8 @@ public static class IdentityDataSeeding
             {
                 FirstName = "Front",
                 LastName = "Desk",
-                UserName = "FrontDest",
-                Email = "dest@gym.com",
+                UserName = "frontdesk",
+                Email = "desk@gym.com",
                 EmailConfirmed = true,
                 PhoneNumber = "01100000000"
             };
@@ -44,13 +44,13 @@ public static class IdentityDataSeeding
                 PhoneNumber = "01500000000"
             };
             
-            var result = await userManager.CreateAsync(superAdmin, superAdmin.UserName);
+                var result = await userManager.CreateAsync(superAdmin, "P@ssw0rd");
             if (result.Succeeded) await userManager.AddToRoleAsync(superAdmin, "SuperAdmin");
             
-            result =  await userManager.CreateAsync(admin, admin.UserName);
+            result =  await userManager.CreateAsync(admin, "P@ssw0rd");
             if (result.Succeeded) await userManager.AddToRoleAsync(admin, "Admin");
             
-            result = await userManager.CreateAsync(admin02, admin02.UserName);
+            result = await userManager.CreateAsync(admin02, "P@ssw0rd");
             if (result.Succeeded) await userManager.AddToRoleAsync(admin02, "Admin");
             
             logger.LogInformation("User created a new account with password.");
