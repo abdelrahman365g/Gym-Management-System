@@ -1,10 +1,12 @@
 using System.Reflection;
 using GymManagementSystem.Entities;
+using GymManagementSystem.Entities.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.Context;
 
-public class GymDbContext : DbContext
+public class GymDbContext : IdentityDbContext<ApplicationUser>
 {
     #region DbSets
 
@@ -39,6 +41,7 @@ public class GymDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder); 
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
     }
 }
