@@ -45,5 +45,5 @@ public class CreateTrainerViewModel
 
         [Required(ErrorMessage = "Specialty is required")]
         [EnumDataType(typeof(Specialties), ErrorMessage = "Specialty is required")]
-        public Specialties Speciality { get; set; }
+        public Specialties Specialty { get; set; }
 }

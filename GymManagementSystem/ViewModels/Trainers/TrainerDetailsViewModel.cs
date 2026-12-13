@@ -10,5 +10,5 @@ public class TrainerDetailsViewModel
     public string DateOfBirth { get; set; } = null!;
     public string Address { get; set; } = null!;
     public string HireDate { get; set; } = null!;
-    public string Speciality { get; set; } = null!;
+    public string Specialty { get; set; } = null!;
 }

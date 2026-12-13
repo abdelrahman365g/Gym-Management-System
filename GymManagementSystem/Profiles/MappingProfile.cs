@@ -61,7 +61,7 @@ public class MappingProfile : Profile
     {
         CreateMap<Trainer, TrainerViewModel>()
             .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
-            .ForMember(dest => dest.Speciality, opt => opt.MapFrom(src => src.Speciality.ToString()))
+            .ForMember(dest => dest.Specialty, opt => opt.MapFrom(src => src.Specialty.ToString()))
             .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
             .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => src.HireDate.ToShortDateString()))
             .ForMember(dest => dest.Address,
@@ -70,7 +70,7 @@ public class MappingProfile : Profile
 
         CreateMap<Trainer, TrainerDetailsViewModel>()
             .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
-            .ForMember(dest => dest.Speciality, opt => opt.MapFrom(src => src.Speciality.ToString()))
+            .ForMember(dest => dest.Specialty, opt => opt.MapFrom(src => src.Specialty.ToString()))
             .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
             .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => src.HireDate.ToShortDateString()))
             .ForMember(dest => dest.Address,
@@ -89,7 +89,7 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
             .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
             .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
-            .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Speciality));
+            .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specialty));
 
         CreateMap<UpdateTrainerViewModel, Trainer>()
             .ForMember(dest => dest.Name, opt => opt.Ignore())
@@ -98,7 +98,7 @@ public class MappingProfile : Profile
                 dest.Address.BuildingNumber = src.BuildingNumber;
                 dest.Address.Street = src.Street;
                 dest.Address.City = src.City;
-                dest.Speciality = src.Specialties;
+                dest.Specialty = src.Specialties;
                 dest.UpdatedAt = DateTime.Now;
             });
     }
