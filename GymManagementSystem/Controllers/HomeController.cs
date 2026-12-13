@@ -2,9 +2,11 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using GymManagementSystem.Models;
 using GymManagementSystem.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace GymManagementSystem.Controllers;
 
+[Authorize]
 public class HomeController : Controller
 {
     private readonly IAnalyticsService _analyticsService;
