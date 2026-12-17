@@ -1,5 +1,6 @@
 using GymManagementSystem.Context;
 using GymManagementSystem.Entities.Identity;
+using GymManagementSystem.MailHelpers;
 using GymManagementSystem.Profiles;
 using GymManagementSystem.Repositories.Classes;
 using GymManagementSystem.Repositories.Interfaces;
@@ -33,8 +34,11 @@ public class Program
         builder.Services.AddScoped<ISessionRepository, SessionRepository>();
         builder.Services.AddScoped<ISessionService, SessionService>();
         builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+        builder.Services.AddScoped<IMailService, MailService>();
+        
         builder.Services.AddAutoMapper(opt => opt.AddProfile(new MappingProfile()));
-
+        builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
+        
         builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
         {
             options.User.RequireUniqueEmail = true;
@@ -43,7 +47,11 @@ public class Program
             options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(30);
             options.Password.RequiredLength = 6;
         }).AddEntityFrameworkStores<GymDbContext>().AddDefaultTokenProviders();
-        
+
+        builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
+        {
+            options.TokenLifespan = TimeSpan.FromMinutes(20);
+        });
         builder.Services.ConfigureApplicationCookie(options =>
         {
             options.LoginPath = "/Account/Login";
